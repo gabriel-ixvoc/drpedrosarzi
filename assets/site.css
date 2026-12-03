@@ -99,6 +99,7 @@
 
   /* camadas */
   --z-controle:30;
+  --z-cookies:35;
   --z-gaveta:40;
   --z-cabecalho:50;
   --z-pular:60;
@@ -764,6 +765,67 @@ body.menu-open .gonio-ctrl{visibility:hidden}
 body.menu-open .fab{visibility:hidden}
 @media (min-width:600px){.fab{display:none}}
 
+/* Aviso de cookies (assets/analytics.js; docs/site.md, "Analytics e privacidade"): pílula discreta,
+   fixa por cima, sem empurrar nada (sem CLS). Uma linha a partir de 600 px (no eixo até 899 px, no canto
+   inferior direito a partir de 900, longe da linha do CFM da capa, que fica à esquerda); duas linhas no
+   celular, bem baixa. Enquanto estaria sobre uma linha do CFM ou uma chamada da capa, o JS a recolhe
+   (.cookies--recolhido: fora da tela e do Tab); ela volta assim que a pessoa rola um pouco.
+   "Aceitar" em champanhe cheio; "Recusar" fantasma, sempre ao lado, com o mesmo alvo de 44 px. */
+.cookies{
+  position:fixed;z-index:var(--z-cookies,35);left:50%;bottom:max(8px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  width:max-content;max-width:calc(100vw - 2 * var(--margem));padding:8px 8px 8px 14px;
+  background:url("brand/carvao.svg") 0 0/320px 320px,var(--carvao);border:1px solid var(--fio-escuro);border-radius:var(--raio);
+  color:var(--texto-escuro);font-family:var(--sans);font-size:var(--t-micro);line-height:1.35;
+  transform:translateX(-50%);
+  transition:transform var(--t-camada) var(--ease),opacity var(--t-camada) var(--ease),visibility 0s;
+  animation:cookies-entra var(--t-camada) var(--ease) both;
+}
+.cookies[hidden]{display:none}
+@keyframes cookies-entra{from{opacity:0}}
+.cookies--recolhido{visibility:hidden;opacity:0;transform:translate(-50%,calc(100% + 16px));
+  transition:transform var(--t-camada) var(--ease),opacity var(--t-camada) var(--ease),visibility 0s linear var(--t-camada)}
+.cookies__texto{color:var(--marfim);padding-top:4px;text-align:center}
+.cookies__acoes{display:flex;align-items:center;gap:6px}
+.cookies__link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:6px;color:var(--champanhe);
+  text-decoration:underline;text-decoration-color:rgba(216,192,138,.4);text-decoration-thickness:1px;text-underline-offset:.3em;
+  transition:text-decoration-color var(--t-rapido),text-decoration-thickness var(--t-rapido)}
+.cookies__link:hover{text-decoration-color:var(--champanhe);text-decoration-thickness:2px}
+.cookies__btn{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid transparent;border-radius:var(--raio);
+  font:500 var(--t-micro)/1.2 var(--sans);cursor:pointer;
+  transition:background-color var(--t-rapido) var(--ease),border-color var(--t-rapido) var(--ease),color var(--t-rapido) var(--ease)}
+.cookies__btn--recusar{background:transparent;border-color:var(--fio-escuro);color:var(--marfim)}
+.cookies__btn--recusar:hover{border-color:var(--champanhe)}
+.cookies__btn--recusar:active{background:rgba(216,192,138,.12)}
+.cookies__btn--aceitar{background:var(--champanhe);border-color:var(--champanhe);color:var(--carvao)}
+.cookies__btn--aceitar:hover{background:#E4CE9C;border-color:#E4CE9C}
+.cookies__btn--aceitar:active{background:var(--ouro)}
+.cookies .cookies__btn:focus-visible,.cookies .cookies__link:focus-visible{outline:2px solid var(--champanhe);outline-offset:3px}
+html.cookies-aberto{scroll-padding-bottom:calc(var(--cookies-h,0px) + 24px)}
+body.menu-open .cookies{visibility:hidden}
+@media (min-width:600px){
+  .cookies{flex-direction:row;gap:4px;bottom:16px;padding:6px 6px 6px 16px}
+  .cookies__texto{padding:0 4px 0 0;text-align:left;white-space:nowrap}
+}
+@media (min-width:900px){
+  .cookies{left:auto;right:var(--margem);bottom:20px;transform:none}
+  .cookies--recolhido{transform:translateY(calc(100% + 24px))}
+}
+/* 900 a 1099 px: em duas linhas, como no celular, para caber à direita da linha do CFM da capa */
+@media (min-width:900px) and (max-width:1099px){
+  .cookies{flex-direction:column;gap:2px;padding:8px 8px 8px 14px}
+  .cookies__texto{padding:4px 0 0;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.cookies{animation:none}}
+html.motion-paused .cookies{animation:none}
+/* "Preferências de cookies" no rodapé: botão com a cara dos links da lista */
+.rodape__lista button{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0;border:0;background:none;
+  color:var(--texto-escuro);font:inherit;text-align:inherit;cursor:pointer;
+  text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.3em;
+  transition:color var(--t-rapido),text-decoration-color var(--t-rapido),text-decoration-thickness var(--t-rapido)}
+.rodape__lista button:hover{color:var(--marfim);text-decoration-color:var(--champanhe);text-decoration-thickness:2px}
+html:not(.js) [data-cookies-preferencias]{display:none}
+
 /* ---------- 17. Movimento ---------- */
 /* Um único momento orquestrado: a abertura da capa. Conteúdo nasce visível;
    a animação só acontece por cima (sem depender de classe adicionada por JS). */
@@ -792,7 +854,7 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{tr
 
 /* ---------- 19. Impressão ---------- */
 @media print{
-  body::after,.cabecalho,.gaveta,.gonio-ctrl,.fab,.pular,.rodape__mono,.tex-digital::before{display:none!important}
+  body::after,.cabecalho,.gaveta,.gonio-ctrl,.fab,.pular,.rodape__mono,.tex-digital::before,.cookies{display:none!important}
   body,.cap,.capa,.rodape{background:#fff!important;color:#222!important}
   h1,h2,h3,h4,.t-lead,.id-medico{color:#000!important}
   .cap,.capa{padding-block:24px}

@@ -1,0 +1,61 @@
+/* /privacidade/: política de privacidade (docs/site.md, "Analytics e privacidade").
+   Capa curta em carvão (página de consulta, sem primeira dobra cheia) e um capítulo marfim:
+   índice preso na margem (a partir de 900 px) e o texto em .prosa. No celular, tudo no eixo,
+   menos a tabela de cookies, que rola de lado dentro dela. */
+
+.pv-capa{padding-block:48px 40px}
+.pv-capa__texto{max-width:46rem}
+.pv-capa .t-lead{max-width:46ch;text-wrap:balance}
+.pv-data{font-size:var(--t-nota,.9375rem);color:var(--cor-suave)}
+.pv-capa .capa__id{margin-top:36px}
+@media (min-width:900px){.pv-capa{padding-block:80px 56px}}
+
+/* índice da margem */
+.pv__indice-titulo{font-family:var(--sans);font-weight:500;font-size:var(--t-micro,.8125rem);color:var(--cor-suave);margin-bottom:8px}
+.pv__indice ol{list-style:none;padding:0;margin:0;display:grid}
+.pv__indice a{display:inline-flex;align-items:center;min-height:44px;color:var(--cor-texto);font-size:var(--t-nota,.9375rem);
+  text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.3em;
+  transition:color var(--t-rapido),text-decoration-color var(--t-rapido),text-decoration-thickness var(--t-rapido)}
+.pv__indice a:hover{color:var(--cor-titulo);text-decoration-color:var(--cor-destaque);text-decoration-thickness:2px}
+@media (min-width:900px){
+  .pv__indice{align-self:start;position:sticky;top:calc(var(--hdr-vis) + 32px);transition:top var(--t-camada) var(--ease)}
+}
+
+/* texto */
+.pv__texto{min-width:0;font-size:var(--t-corpo,1.0625rem);line-height:1.65}
+.pv__texto>section+section{margin-top:56px;padding-top:40px;border-top:1px solid var(--fio-claro-suave)}
+.pv__texto h2{font-size:var(--t-h3-ficha,1.75rem);line-height:1.15;color:var(--cor-titulo);margin-bottom:16px}
+.pv__texto p+p,.pv__texto p+ul,.pv__texto ul+p,.pv__texto .pv__tabela+p,.pv__texto p+.pv__tabela{margin-top:1em}
+.pv__texto strong{font-weight:500;color:var(--cor-titulo)}
+.pv__texto code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+.pv__lista{padding-left:1.2em}
+.pv__lista li+li{margin-top:6px}
+.pv__lista li::marker{color:var(--cor-destaque)}
+.pv__acao{margin-top:24px}
+.pv__acao+p{margin-top:20px}
+
+/* tabela de cookies: fica de fora da regra do eixo (é tabela) e rola de lado se faltar largura */
+.pv__tabela{overflow-x:auto;margin-top:20px;border:1px solid var(--fio-claro);-webkit-overflow-scrolling:touch}
+.pv__tabela:focus-visible{outline:2px solid var(--ouro-profundo);outline-offset:3px}
+.pv__tabela table{width:100%;min-width:520px;border-collapse:collapse;font-size:var(--t-nota,.9375rem);line-height:1.5;text-align:left}
+.pv__tabela th,.pv__tabela td{padding:12px 14px;vertical-align:top;border-bottom:1px solid var(--fio-claro-suave)}
+.pv__tabela tbody tr:last-child>*{border-bottom:0}
+.pv__tabela thead th{font-weight:500;color:var(--cor-titulo);border-bottom-color:var(--fio-claro)}
+.pv__tabela tbody th{font-weight:400;white-space:nowrap}
+
+/* celular e tablet: no eixo (título, parágrafo de 30 a 34ch, lista com o marcador junto do texto) */
+@media (max-width:899px){
+  .pv-capa__texto{margin-inline:auto;text-align:center}
+  .pv-capa .t-lead{margin-inline:auto}
+  .pv__indice{text-align:center}
+  .pv__indice ol{justify-items:center}
+  .pv__texto{text-align:center}
+  .pv__texto>section>p,.pv__texto h2{max-width:34ch;margin-inline:auto}
+  .pv__texto>section>p{text-wrap:pretty}
+  .pv__texto h2{text-wrap:balance}
+  .pv__lista{list-style-position:inside;padding-left:0;max-width:34ch;margin-inline:auto}
+  .pv__tabela{text-align:left}
+}
+@media (min-width:600px) and (max-width:899px){
+  .pv__texto>section>p,.pv__texto h2,.pv__lista{max-width:52ch}
+}

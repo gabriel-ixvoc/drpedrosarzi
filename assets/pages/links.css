@@ -104,3 +104,6 @@
   .bio__sub{margin-top:4px}
   .bio__id{margin-top:12px}
 }
+/* Privacidade e "Preferências de cookies" (reabre o aviso do analytics.js) na mesma linha */
+.bio__legal{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:6px;font-size:.8125rem}
+.bio__legal button.bio__link{padding:0;border:0;background:none;font:inherit;cursor:pointer}
